@@ -1,5 +1,5 @@
 {
-  "name": "implementation",
+  "name": "worktime-tracker",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -18,8 +18,7 @@
     "date-holidays": "^3.26.12",
     "next": "16.2.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-pdf": "^10.4.1"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

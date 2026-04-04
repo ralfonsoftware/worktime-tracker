@@ -12,13 +12,13 @@ interface DateRange {
   endDate: Date
 }
 
-export function detectOverlapWithVacation(vacations: DateRange[], sick: DateRange): DateRange[] {
+export function detectOverlapWithVacation<T extends DateRange>(vacations: T[], sick: DateRange): T[] {
   return vacations.filter(
     v => v.startDate <= sick.endDate && v.endDate >= sick.startDate
   )
 }
 
-export function detectOverlapWithSick(sickPeriods: DateRange[], range: DateRange): DateRange[] {
+export function detectOverlapWithSick<T extends DateRange>(sickPeriods: T[], range: DateRange): T[] {
   return sickPeriods.filter(
     s => s.startDate <= range.endDate && s.endDate >= range.startDate
   )
@@ -76,7 +76,7 @@ export async function createSickPeriod(
 
   await prisma.$transaction(async (tx) => {
     if (cancelOverlappingVacations && overlappingVacations.length > 0) {
-      const ids = overlappingVacations.map(v => (v as { id: string }).id)
+      const ids = overlappingVacations.map(v => v.id)
       await tx.vacationPeriod.deleteMany({ where: { id: { in: ids }, userId } })
       cancelledVacationIds.push(...ids)
     }

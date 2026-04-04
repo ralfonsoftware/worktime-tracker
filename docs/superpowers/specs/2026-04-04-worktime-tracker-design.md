@@ -125,7 +125,7 @@ createdAt / updatedAt
 |---|---|
 | Arbeitstage gesamt | Mo–Fr im Kalenderjahr − Feiertage des Bundeslandes |
 | Homeoffice-Tage | Arbeitstage − Urlaubstage − Kranktage − Bürotage |
-| Entfernungspauschale | Bürotage × oneWayDistanceKm × 0,30 €/km (bis 20 km) + 0,38 €/km (ab 21. km) × 2 |
+| Entfernungspauschale | `(min(km, 20) × 0,30 € + max(km − 20, 0) × 0,38 €) × 2 × Bürotage` |
 | Homeoffice-Pauschale | min(Homeoffice-Tage, 210) × 6 € |
 
 ---
@@ -186,7 +186,7 @@ createdAt / updatedAt
 Beim Speichern des Profils (wenn Privat- und Büroadresse vollständig):
 
 1. Geocodierung beider Adressen via OpenRouteService API
-2. Berechnung der kürzesten Straßenverbindung (entspricht Finanzamt-Definition)
+2. Berechnung der kürzesten Straßenverbindung via `driving-car`-Profil mit Distanz-Optimierung (nicht Zeit-Optimierung) — entspricht der Finanzamt-Definition „kürzeste Straßenverbindung"
 3. Speichern in `oneWayDistanceKm`
 4. Nutzer kann den Wert manuell überschreiben (z.B. bei abweichendem Finanzamt-Bescheid)
 

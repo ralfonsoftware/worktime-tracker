@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Bundesland {
+  BB
+  BE
+  BW
+  BY
+  HB
+  HE
+  HH
+  MV
+  NI
+  NW
+  RP
+  SH
+  SL
+  SN
+  ST
+  TH
+}
+
+enum TransportMode {
+  OEFFENTLICH
+  MIETWAGEN
+  FAHRRAD
+  ZU_FUSS
+  EIGENES_FAHRZEUG
+}
+
+model Profile {
+  id                    String          @id @default(uuid())
+  userId                String          @unique
+  bundesland            Bundesland
+  homeStreet            String
+  homePostalCode        String
+  homeCity              String
+  officeLocation        String
+  officeStreet          String
+  officePostalCode      String
+  officeCity            String
+  oneWayDistanceKm      Decimal?        @db.Decimal(6, 2)
+  defaultTransportModes TransportMode[]
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+}
+
+model OfficeVisit {
+  id             String          @id @default(uuid())
+  userId         String
+  date           DateTime        @db.Date
+  transportModes TransportMode[]
+  costsEur       Decimal?        @db.Decimal(8, 2)
+  notes          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@unique([userId, date])
+}
+
+model SickPeriod {
+  id          String   @id @default(uuid())
+  userId      String
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  workingDays Int
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VacationPeriod {
+  id          String   @id @default(uuid())
+  userId      String
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  workingDays Int
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

@@ -61,6 +61,7 @@ model OfficeVisit {
   updatedAt      DateTime        @updatedAt
 
   @@unique([userId, date])
+  @@index([userId])
 }
 
 model SickPeriod {
@@ -72,6 +73,8 @@ model SickPeriod {
   notes       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([userId])
 }
 
 model VacationPeriod {
@@ -83,4 +86,6 @@ model VacationPeriod {
   notes       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([userId])
 }

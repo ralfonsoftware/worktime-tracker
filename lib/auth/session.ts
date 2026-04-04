@@ -9,5 +9,7 @@ export async function getRequiredSession() {
 
 export async function getUserId(): Promise<string> {
   const session = await getRequiredSession()
-  return session.user.sub as string
+  const sub = session.user.sub
+  if (!sub) throw new Error('Auth0 session missing sub claim')
+  return sub as string
 }
